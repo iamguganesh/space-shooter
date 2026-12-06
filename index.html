@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Aether Surge</title>
+<meta name="description" content="Survive the surge, pick your power and go again. A fast 3D roguelite space shooter.">
+<meta name="theme-color" content="#07112a">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<!-- PUBLISHING: add ONE of these SDK tags here, before the scripts below (see README):
+<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script> -->
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div class="lg">AETHER<br>SURGE</div><div class="lb"><i></i></div></div>
+
+<!-- in-run HUD -->
+<div id="hud" class="hide">
+  <div id="xpb"><i id="xpi"></i></div>
+  <div id="hp"></div><div id="lv"></div><div id="perks"></div>
+  <div id="sc">0</div><div id="sec"></div><div id="tm">0:00</div>
+  <div id="cmb"></div><div id="bb"><i id="bbi"></i></div><div id="msg"></div>
+  <div id="tip" class="hide"></div>
+  <button id="pz" aria-label="Pause">⏸</button>
+</div>
+<button id="mu" aria-label="Sound">🔊</button>
+<div id="stick"><div id="knob"></div></div>
+
+<!-- home -->
+<div id="home">
+  <div id="cr" class="chip2">🔷 0</div>
+  <button id="lg" aria-label="Language">EN</button>
+  <div id="logo"><span>AETHER</span><span>SURGE</span></div>
+  <div id="hero"></div>
+  <button id="pl" data-i="play">PLAY</button>
+  <div id="mus"></div>
+  <div id="dly"></div>
+  <div id="tl"><button data-p="0"><span>🔧</span><em data-i="workshop">Workshop</em></button><button data-p="1"><span>🚀</span><em data-i="ships">Ships</em></button><button data-p="2"><span>🎯</span><em data-i="goals">Goals</em></button></div>
+  <div id="hint"></div>
+</div>
+
+<!-- level-up cards -->
+<div id="cards" class="hide"><div class="ct" data-i="pick">Choose a power</div><div id="cardRow"></div><button id="rr">Reroll</button></div>
+
+<!-- results -->
+<div id="res" class="hide">
+  <div class="sl">SCORE</div><div id="rsc">0</div><div id="rbest"></div>
+  <div id="rstats"></div><div id="rchips"></div><div id="rnext"></div>
+  <button id="again" data-i="again">PLAY AGAIN</button>
+  <button id="dbl" class="sec" data-i="dbl" style="display:none">🎬 Double cores</button>
+  <div class="row2"><button id="rwk" class="sec"><span data-i="workshop">Workshop</span></button><button id="rhome" class="sec"><span data-i="home">Home</span></button></div>
+</div>
+
+<!-- pause -->
+<div id="pau" class="hide"><div class="ct" data-i="paused">Paused</div><button id="rsm" data-i="resume">Resume</button><button id="phome" class="sec" data-i="home">Home</button></div>
+
+<!-- workshop / goals -->
+<div id="pn" class="hide"><div id="pbox">
+  <div id="ptop"><b>AETHER SURGE</b><span id="pcr">🔷 0</span><button id="px" aria-label="Close">✕</button></div>
+  <div id="pt"><button data-t="0"><span data-i="workshop">Workshop</span></button><button data-t="1"><span data-i="ships">Ships</span></button><button data-t="2"><span data-i="goals">Goals</span></button></div>
+  <div id="pb"></div>
+</div></div>
+
+<!-- ship hangar -->
+<div id="hg" class="hide">
+  <div id="hgt"><b data-i="ships">Ships</b><span id="hgcr">🔷 0</span><button id="hgx" aria-label="Close">✕</button></div>
+  <div id="stage"><button id="hl" aria-label="Previous">◀</button><button id="hr" aria-label="Next">▶</button><div id="lockv">🔒</div></div>
+  <div id="hgi"><div><span id="hgn"></span><span id="hgc"></span></div><div id="hgs"></div><button id="hge">Equip</button></div>
+</div>
+<div id="ntf"></div>
+
+<script src="js/platform.js"></script>
+<script>
+(function(){
+  function go(){var s=document.createElement('script');s.src='js/game.js';document.body.appendChild(s)}
+  function add(src,ok,bad){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.body.appendChild(s)}
+  /* 3D engine: local copy first (required for Poki / CrazyGames), CDN only as a fallback while testing */
+  add('lib/three.min.js',go,function(){add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',go,function(){document.getElementById('load').innerHTML='<div class="lg">Missing lib/three.min.js</div>'})});
+})();
+</script>
+</body>
+</html>
